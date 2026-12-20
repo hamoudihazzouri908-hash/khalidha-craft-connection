@@ -52,7 +52,7 @@ function Index() {
   return (
     <>
       <section className="bg-primary text-primary-foreground">
-        <div className="container-page grid items-center gap-10 pb-28 pt-12 md:grid-cols-[minmax(0,1fr)_auto] md:pb-36 md:pt-20">
+        <div className="container-page grid items-center gap-10 pb-12 pt-12 md:grid-cols-[minmax(0,1fr)_auto] md:pb-16 md:pt-20">
           <div className="space-y-5">
             <p className="font-display text-lg font-semibold text-gold">خالدها - حرفيو حمص وتقنيوها الموثوقون</p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl">
@@ -64,11 +64,11 @@ function Index() {
               اطلب معلّماً أو تقنياً موثّقاً في حمص. طلبك يُسجَّل برقم، والسعر يُكتب لك قبل أن يبدأ الشغل.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <Button asChild variant="gold" size="lg" className="max-w-full whitespace-normal py-2.5 text-center">
-                <Link to="/craftsmen">عندي عطل بالبيت</Link>
+              <Button asChild variant="gold" size="lg">
+                <Link to="/craftsmen">أحتاج حرفياً</Link>
               </Button>
-              <Button asChild variant="on-dark" size="lg" className="max-w-full whitespace-normal py-2.5 text-center">
-                <Link to="/technicians">عندي مشكلة بالحاسوب أو الموبايل</Link>
+              <Button asChild variant="on-dark" size="lg">
+                <Link to="/technicians">أحتاج تقنياً</Link>
               </Button>
             </div>
           </div>
@@ -83,7 +83,7 @@ function Index() {
         </div>
       </section>
 
-      <section aria-label="البوابتان" className="container-page -mt-20 md:-mt-24">
+      <section aria-label="البوابتان" className="container-page pt-10 md:pt-14">
         <div className="grid gap-5 md:grid-cols-2">
           {[portals.craft, portals.tech].map((p) => (
             <Link
