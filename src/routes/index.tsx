@@ -34,7 +34,7 @@ const promises = [
   {
     icon: FileText,
     title: "السعر مكتوب قبل الشغل",
-    text: "عرض واضح قبل أن يبدأ أحد: المواد لحال والأجرة لحال.",
+    text: "عرض واضح قبل أن يبدأ أحد: المواد منفصلة عن الأجرة.",
   },
   {
     icon: BadgeCheck,
@@ -64,11 +64,11 @@ function Index() {
               اطلب معلّماً أو تقنياً موثّقاً في حمص. طلبك يُسجَّل برقم، والسعر يُكتب لك قبل أن يبدأ الشغل.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <Button asChild variant="gold" size="lg">
-                <Link to="/craftsmen">أحتاج حرفياً</Link>
+              <Button asChild variant="gold" size="lg" className="max-w-full whitespace-normal py-2.5 text-center">
+                <Link to="/craftsmen">عندي عطل بالبيت</Link>
               </Button>
-              <Button asChild variant="on-dark" size="lg">
-                <Link to="/technicians">أحتاج تقنياً</Link>
+              <Button asChild variant="on-dark" size="lg" className="max-w-full whitespace-normal py-2.5 text-center">
+                <Link to="/technicians">عندي مشكلة بالحاسوب أو الموبايل</Link>
               </Button>
             </div>
           </div>
@@ -144,7 +144,7 @@ function Index() {
         </ol>
       </Section>
 
-      <Section tone="sand" title="على شو تتّكل؟">
+      <Section tone="sand" title="ليش تثق بخالدها؟">
         <ul className="grid gap-x-10 gap-y-8 md:grid-cols-2">
           {promises.map((p, i) => (
             <li key={p.title}>
