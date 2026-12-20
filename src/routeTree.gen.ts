@@ -10,33 +10,79 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CraftsmenRouteImport } from './routes/craftsmen'
+import { Route as DesignSystemRouteImport } from './routes/design-system'
+import { Route as JoinRouteImport } from './routes/join'
+import { Route as TechniciansRouteImport } from './routes/technicians'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CraftsmenRoute = CraftsmenRouteImport.update({
+  id: '/craftsmen',
+  path: '/craftsmen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesignSystemRoute = DesignSystemRouteImport.update({
+  id: '/design-system',
+  path: '/design-system',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JoinRoute = JoinRouteImport.update({
+  id: '/join',
+  path: '/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TechniciansRoute = TechniciansRouteImport.update({
+  id: '/technicians',
+  path: '/technicians',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/craftsmen': typeof CraftsmenRoute
+  '/design-system': typeof DesignSystemRoute
+  '/join': typeof JoinRoute
+  '/technicians': typeof TechniciansRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/craftsmen': typeof CraftsmenRoute
+  '/design-system': typeof DesignSystemRoute
+  '/join': typeof JoinRoute
+  '/technicians': typeof TechniciansRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/craftsmen': typeof CraftsmenRoute
+  '/design-system': typeof DesignSystemRoute
+  '/join': typeof JoinRoute
+  '/technicians': typeof TechniciansRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/craftsmen' | '/design-system' | '/join' | '/technicians'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/craftsmen' | '/design-system' | '/join' | '/technicians'
+  id:
+    | '__root__'
+    | '/'
+    | '/craftsmen'
+    | '/design-system'
+    | '/join'
+    | '/technicians'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CraftsmenRoute: typeof CraftsmenRoute
+  DesignSystemRoute: typeof DesignSystemRoute
+  JoinRoute: typeof JoinRoute
+  TechniciansRoute: typeof TechniciansRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +94,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/craftsmen': {
+      id: '/craftsmen'
+      path: '/craftsmen'
+      fullPath: '/craftsmen'
+      preLoaderRoute: typeof CraftsmenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/design-system': {
+      id: '/design-system'
+      path: '/design-system'
+      fullPath: '/design-system'
+      preLoaderRoute: typeof DesignSystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join': {
+      id: '/join'
+      path: '/join'
+      fullPath: '/join'
+      preLoaderRoute: typeof JoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/technicians': {
+      id: '/technicians'
+      path: '/technicians'
+      fullPath: '/technicians'
+      preLoaderRoute: typeof TechniciansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CraftsmenRoute: CraftsmenRoute,
+  DesignSystemRoute: DesignSystemRoute,
+  JoinRoute: JoinRoute,
+  TechniciansRoute: TechniciansRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

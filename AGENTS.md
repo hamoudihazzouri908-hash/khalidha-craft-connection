@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+# Project rules
+
+- The main product is the responsive web platform at the repo root (TanStack Start, Tailwind v4, shadcn/ui, Lucide, Motion); the Expo phone app under `expo/` is kept as built and becomes a client of the web app's backend in a later phase. Why: the owner chose web first, phone apps on the same backend.
+- The web app is Arabic RTL at the document level (`<html lang="ar" dir="rtl">`): use logical utilities (`ms-`, `me-`, `start-`, `text-start`), never left/right ones. Why: one direction source on the web.
+- Design tokens (brand colors, `shadow-card` / `shadow-raised`, radius, fonts, `container-page`, `section-y`) live in `src/styles.css`, light theme only; components use them and `Button` variants (`default`, `gold`, `outline`, `on-dark`), never one-off color or shadow classes. Why: one centralized design system.
+- Reusable site parts live in `src/components/site/` (`Section`, `IconBadge`, `Reveal`, `PageBand`, `CategoryCard`, `ProviderCard` + skeleton, `EmptyState`, `ErrorState`); new pages compose them, and `/design-system` shows them all. Why: no duplicated styles.
+- Animation uses Motion only, through `Reveal` or equally restrained transitions, with `MotionConfig reducedMotion="user"` in the root. Why: one animation library, subtle motion.
+- Shared web chrome is mounted once in `src/routes/__root.tsx`; the two portals are separate routes (`/craftsmen`, `/technicians`) driven by `src/lib/portals.ts`. Why: independent portals that share one shell.
+- The phone app is laid out right-to-left by hand (`ROW` from `expo/lib/rtl.ts`, `T` from `expo/components/kh/ui.tsx`) with `I18nManager.allowRTL(false)`, every phone screen is wrapped in `Shell` (`expo/components/kh/Shell.tsx`), and its appearance is pinned to light. Why: it must read the same on any phone, without a double mirror.
+- Phone app data lives on-device in `expo/lib/store.ts` with example providers in `expo/lib/data.ts`; request rules are pure functions in `expo/lib/orders.ts` with tests beside them (`bun test` in `expo/`). Why: demo until the shared backend replaces the store.
