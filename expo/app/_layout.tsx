@@ -6,7 +6,10 @@ import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme } from "nativewind";
 import { useLayoutEffect } from "react";
-import { Platform } from "react-native";
+import { I18nManager, Platform } from "react-native";
+import { NotoKufiArabic_600SemiBold, NotoKufiArabic_700Bold } from "@expo-google-fonts/noto-kufi-arabic";
+import { NotoSansArabic_400Regular, NotoSansArabic_500Medium } from "@expo-google-fonts/noto-sans-arabic";
+import { useFonts } from "expo-font";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { LovablePreviewErrorReporter } from "../components/lovable-preview-error-reporter";
@@ -24,6 +27,9 @@ import { ToastHost } from "../components/ui/Toast";
 declare const document: {
   documentElement: { classList: { toggle(token: string, force?: boolean): void } };
 };
+
+// Every screen is laid out right-to-left by hand, so the system must not mirror it a second time.
+I18nManager.allowRTL(false);
 
 const userInterfaceStyle = Constants.expoConfig?.userInterfaceStyle ?? "light";
 
@@ -57,6 +63,12 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  const [fontsLoaded, fontError] = useFonts({
+    NotoKufiArabic_600SemiBold,
+    NotoKufiArabic_700Bold,
+    NotoSansArabic_400Regular,
+    NotoSansArabic_500Medium,
+  });
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -71,7 +83,7 @@ export default function RootLayout() {
   }, [scheme]);
 
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
-  if (!entranceReady) return null;
+  if (!entranceReady || (!fontsLoaded && !fontError)) return null;
 
   return (
     // Native gesture components need this root, and Expo Router does not provide it.
@@ -84,7 +96,7 @@ export default function RootLayout() {
                 <LovablePreviewTextSelection />
                 <ReduceMotionSync />
                 <OSBridge />
-                <StatusBar style="auto" />
+                <StatusBar style="light" />
                 <ExpandHost>
                   <Stack
                     screenOptions={{

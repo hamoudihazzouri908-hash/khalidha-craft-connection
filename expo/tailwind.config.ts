@@ -24,9 +24,17 @@ export default {
         destructive: { DEFAULT: semantic("destructive"), foreground: semantic("destructive-foreground") },
         border: semantic("border"),
         input: semantic("input"),
+        gold: { DEFAULT: semantic("gold"), foreground: semantic("gold-foreground") },
       },
       // Spacing steps (Space and rhythm): gap-item, px-margin, mt-group, pt-pause, …; mirrored as `space` in lib/theme.ts.
       spacing: { inline: "4px", stack: "8px", item: "12px", inset: "16px", margin: "20px", group: "32px", pause: "48px", hero: "96px" },
+      // Brand type: Noto Kufi Arabic for names and headings, Noto Sans Arabic for reading text.
+      fontFamily: {
+        kufi: ["NotoKufiArabic_700Bold"],
+        kufisb: ["NotoKufiArabic_600SemiBold"],
+        body: ["NotoSansArabic_400Regular"],
+        bodymd: ["NotoSansArabic_500Medium"],
+      },
       borderWidth: { hairline: hairlineWidth() },
       height: { hairline: hairlineWidth() },
       borderRadius: {

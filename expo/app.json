@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Untitled",
+    "name": "خالدها",
     "slug": "p42fe3e7070c242e0b4a9df67090f54eb",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "scheme": "p42fe3e7070c242e0b4a9df67090f54eb",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -28,6 +32,7 @@
     ],
     "android": {
       "package": "app.p42fe3e7070c242e0b4a9df67090f54eb"
-    }
+    },
+    "backgroundColor": "#0B4F3A"
   }
 }

@@ -1,14 +1,37 @@
+import { Image } from "expo-image";
+import { useRouter } from "expo-router";
+import { useEffect } from "react";
 import { View } from "react-native";
 
-import { Text } from "@/components/ui/Text";
+import { T } from "@/components/kh/ui";
+import { useThemeColors } from "@/lib/theme";
 
-export default function HomeScreen() {
+const logo = require("../assets/logo.png");
+
+/** Launch: the mark and the name, then straight to the lists. */
+export default function Launch() {
+  const router = useRouter();
+  const c = useThemeColors();
+
+  useEffect(() => {
+    const timer = setTimeout(() => router.replace("/browse"), 1100);
+    return () => clearTimeout(timer);
+  }, [router]);
+
   return (
-    <View className="flex-1 items-center justify-center bg-background p-6">
-      <Text variant="title" className="mb-3 text-center">
-        Your app will live here
-      </Text>
-      <Text className="text-center text-muted-foreground">Ask Lovable to build it</Text>
+    <View className="flex-1 items-center justify-center gap-inset bg-primary px-margin">
+      <Image
+        source={logo}
+        accessibilityLabel="شعار خالدها"
+        style={{ width: 132, height: 132, borderRadius: 66, borderWidth: 3, borderColor: c.gold }}
+        contentFit="cover"
+      />
+      <T variant="brand" align="center" className="text-[40px] leading-[64px]">
+        خالدها
+      </T>
+      <T variant="body" align="center" className="text-primary-foreground">
+        حرفيو حمص وتقنيوها الموثوقون
+      </T>
     </View>
   );
 }
