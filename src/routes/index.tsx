@@ -63,14 +63,6 @@ function Index() {
             <p className="max-w-xl text-lg text-primary-foreground/85">
               اطلب معلّماً أو تقنياً موثّقاً في حمص. طلبك يُسجَّل برقم، والسعر يُكتب لك قبل أن يبدأ الشغل.
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Button asChild variant="gold" size="lg">
-                <Link to="/craftsmen">أحتاج حرفياً</Link>
-              </Button>
-              <Button asChild variant="on-dark" size="lg">
-                <Link to="/technicians">أحتاج تقنياً</Link>
-              </Button>
-            </div>
           </div>
           <img
             src={logo}
@@ -83,7 +75,10 @@ function Index() {
         </div>
       </section>
 
-      <section aria-label="البوابتان" className="container-page pt-10 md:pt-14">
+      <section aria-labelledby="portals-title" className="container-page pt-10 md:pt-14">
+        <h2 id="portals-title" className="mb-8 text-2xl md:text-3xl">
+          ماذا تحتاج؟
+        </h2>
         <div className="grid gap-5 md:grid-cols-2">
           {[portals.craft, portals.tech].map((p) => (
             <Link
