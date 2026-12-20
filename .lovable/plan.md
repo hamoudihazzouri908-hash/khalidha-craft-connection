@@ -23,8 +23,8 @@
 
 - React, TypeScript, Tailwind CSS, shadcn/ui, Lucide React: yes, all used in the web app. The web app this project can add is a TanStack Start app (React with server-side rendering), which also gives each portal and provider page its own address and good search visibility.
 - Supabase: yes, through Lovable Cloud, which runs on Supabase (Postgres, auth, storage, row-level security) and needs no separate Supabase account.
-- Capacitor: this is the one point I recommend changing. Lovable has no Capacitor packaging flow; its supported route to the App Store and Google Play is the Expo app this project already has, sharing the web app's backend and accounts. Capacitor only wraps the published website in a shell, and you would build and sign that yourself with Xcode and Android Studio outside Lovable. The plan below keeps the existing phone app and connects it in Phase 6. If you still prefer Capacitor, Phases 1 to 5 are unchanged and the website is built mobile-first so it can be wrapped later.
-- The phone app stays in the project either way (removing an app from a project is not supported yet); it is simply left untouched until Phase 6.
+- Capacitor: not used. The route to the App Store and Google Play is the Expo app this project already has, sharing the web app's backend and accounts.
+- The phone app is left untouched until Phase 6.
 
 ## Target structure
 
