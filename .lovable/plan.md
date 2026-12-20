@@ -74,8 +74,7 @@ Each phase ends in something you can open and try, and is approved before the ne
 - Administrator: verify or reject provider applications, manage categories per portal, craft suggestions, user roles, platform totals.
 
 **Phase 6 - Phone apps**
-- Recommended: connect the existing Expo app to the same accounts and data (sign-in, portals, requests, tracking), then prepare store builds.
-- Alternative: you wrap the published site with Capacitor yourself; the phone app is left as it is.
+- Connect the existing Expo app, screens unchanged, to the same accounts and data (sign-in, portals, requests, tracking), then prepare store builds.
 
 **Phase 7 - Launch readiness**
 - Security review of access rules, search visibility (titles, descriptions, share images per page), accessibility pass, real provider data loaded, publish and custom domain.
@@ -92,7 +91,8 @@ Schema (Lovable Cloud / Postgres):
 - `requests` (number from a sequence starting at 1042, customer, provider, description, address, neighbourhood, status enum, timestamps)
 - `request_contacts` (both phone numbers, readable by the other side only once the request is accepted, enforced by policy)
 - `offers` (labour price, materials price, note), `request_events` (timeline)
-- `reviews` and `warranties` (only for requests closed inside the platform)
+- `reviews` and `warranties` (only for requests closed inside the platform; warranty text written by the provider)
+- `access_log` (reserved for the future complaint-handling permission)
 - `provider_applications`, `craft_suggestions`
 
 Other points:
@@ -102,11 +102,25 @@ Other points:
 - Sign-in methods planned: email and password plus Google.
 - `AGENTS.md` is updated in Phase 1: the web app becomes the main product, the phone app a client of its backend.
 
-## Decisions to confirm when you approve
+## Confirmed decisions
 
-1. Phone apps: keep the existing Expo app on the shared backend (recommended), or wrap the site with Capacitor yourself later.
-2. Administrator and request contents: your saved rule says the owner's board shows totals only, never request contents or provider income. The plan keeps that; say so if administrators should be able to open a request to handle a complaint.
-3. Sign-in: email and password plus Google as planned, or phone number with SMS code (suits Syrian users better, but needs a paid SMS provider that delivers to Syria).
+1. Phone apps: the existing Expo app is kept as it is, with no screens removed or rebuilt, and is connected to the same backend and accounts in Phase 6. Capacitor is not used.
+2. Administration and privacy: the administrator dashboard shows statistics and totals only, with no general access to request contents or provider income. The access rules are built so a restricted complaint-handling permission can be added later: a separate permission (not the administrator role itself), granted per person, reading one request at a time through a server function that writes every access to an audit log.
+3. Sign-in: email and password plus Google. Phone / SMS sign-in stays a future option until SMS delivery to Syria is verified.
+4. Server-enforced security (Phases 2 and 4), each with its own test:
+   - phone numbers visible only after the provider accepts;
+   - customer addresses never public, visible to the customer and the assigned provider only;
+   - a request is visible only to its customer and its provider;
+   - providers edit only their own profile and act only on requests assigned to them;
+   - reviews only on completed requests, one per request, by its customer;
+   - provider verification only by an administrator.
+5. Warranties: terms are written by the provider and displayed as the provider's own warranty, with wording that never implies Khalidha guarantees the work.
+6. Process: one phase at a time; each is tested, presented for review and approved before the next starts.
+7. Brand identity, Arabic content, business rules and the working phone app are preserved throughout.
+
+## Approved now: Phase 1 only
+
+Scope: add the web app, brand theme, Arabic RTL responsive shell and the homepage with entrances to the two portals. No backend, accounts or data yet; the portal pages are entrances with their categories until Phase 3. The phone app is not touched. Phase 1 is checked at desktop, tablet and phone widths and presented for review; Phases 2 to 7 wait for your approval.
 
 ## Optional ideas
 
