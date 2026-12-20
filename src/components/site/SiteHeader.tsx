@@ -13,12 +13,12 @@ const links = [
 ] as const;
 
 const linkClass =
-  "rounded-md px-3 py-2 font-display text-[15px] font-semibold text-primary-foreground/85 transition-colors duration-200 hover:bg-primary-foreground/10 hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-gold";
+  "inline-flex min-h-11 items-center rounded-lg px-4 py-2 font-display text-[15px] leading-none font-semibold whitespace-nowrap text-primary-foreground/85 transition-colors duration-200 hover:bg-primary-foreground/10 hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-gold";
 const activeClass = "bg-primary-foreground/10 text-gold";
 
 export function Brand({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <Link to="/" {...(onNavigate ? { onClick: onNavigate } : {})} className="flex shrink-0 items-center gap-3">
+    <Link to="/" {...(onNavigate ? { onClick: onNavigate } : {})} className="flex shrink-0 items-center gap-3 whitespace-nowrap lg:justify-self-start">
       <img
         src={logo}
         alt="شعار خالدها"
@@ -35,10 +35,10 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-gold/30 bg-primary">
-      <div className="container-page flex h-18 items-center justify-between gap-4">
+      <div className="container-page flex h-18 items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-8">
         <Brand />
 
-        <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-3 lg:flex xl:gap-5">
           {links.map((l) => (
             <Link
               key={l.to}
@@ -52,8 +52,8 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Button asChild variant="gold" className="hidden sm:inline-flex">
+        <div className="flex shrink-0 items-center gap-3 lg:justify-self-end">
+          <Button asChild variant="gold" className="hidden px-5 whitespace-nowrap sm:inline-flex">
             <Link to="/join">أضف خدمتك</Link>
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
@@ -66,13 +66,13 @@ export function SiteHeader() {
             <SheetContent side="right" className="w-72 border-gold/30 bg-primary p-6 text-primary-foreground">
               <SheetTitle className="font-display text-xl text-gold">خالدها</SheetTitle>
               <SheetDescription className="text-primary-foreground/75">حرفيو حمص وتقنيوها الموثوقون</SheetDescription>
-              <nav aria-label="قائمة الموبايل" className="mt-6 flex flex-col gap-1">
+              <nav aria-label="قائمة الموبايل" className="mt-6 flex flex-col gap-2">
                 {links.map((l) => (
                   <Link
                     key={l.to}
                     to={l.to}
                     onClick={() => setOpen(false)}
-                    className={`${linkClass} min-h-11 text-start`}
+                    className={`${linkClass} w-full justify-start`}
                     activeProps={{ className: activeClass }}
                     activeOptions={{ exact: true }}
                   >
