@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { Menu } from "lucide-react";
 import { useState } from "react";
 
@@ -33,6 +33,20 @@ export function Brand({ onNavigate }: { onNavigate?: () => void }) {
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  // The homepage already leads to both portals with its own cards, so its header keeps only the brand and the join button.
+  const isHome = useLocation({ select: (l) => l.pathname === "/" });
+  if (isHome) {
+    return (
+      <header className="sticky top-0 z-40 border-b border-gold/30 bg-primary">
+        <div className="container-page flex h-18 items-center justify-between gap-4">
+          <Brand />
+          <Button asChild variant="gold" className="shrink-0 px-5 whitespace-nowrap">
+            <Link to="/join">أضف خدمتك</Link>
+          </Button>
+        </div>
+      </header>
+    );
+  }
   return (
     <header className="sticky top-0 z-40 border-b border-gold/30 bg-primary">
       <div className="container-page flex h-18 items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-8">
