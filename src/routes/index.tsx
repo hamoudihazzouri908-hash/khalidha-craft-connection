@@ -196,7 +196,7 @@ function Index() {
           <div className="space-y-2">
             <h2 className="text-2xl text-gold md:text-3xl">معلّم أو تقني في حمص؟</h2>
             <p className="max-w-xl text-primary-foreground/85">
-              الإدراج الأساسي مجاني دائماً. وثّق هويتك وحرفتك، ودَع الطلبات المسجّلة تصلك.
+              وثّق هويتك وحرفتك، ودَع الطلبات المسجّلة تصلك.
             </p>
           </div>
           <Button asChild variant="gold" size="lg" className="shrink-0">
