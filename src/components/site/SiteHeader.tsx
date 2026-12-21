@@ -13,8 +13,8 @@ const links = [
 ] as const;
 
 const linkClass =
-  "inline-flex min-h-11 items-center rounded-lg px-4 py-2 font-display text-[15px] leading-none font-semibold whitespace-nowrap text-primary-foreground/85 transition-colors duration-200 hover:bg-primary-foreground/10 hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-gold";
-const activeClass = "bg-primary-foreground/10 text-gold";
+  "inline-flex min-h-11 items-center rounded-lg px-4 py-2 font-display text-[15px] leading-none font-semibold whitespace-nowrap text-primary-foreground/85 transition-colors duration-200 hover:bg-primary-foreground/10 hover:text-primary-foreground";
+const activeClass = "bg-primary-foreground/10 text-gold-soft";
 
 export function Brand({ onNavigate }: { onNavigate?: () => void }) {
   return (

@@ -10,21 +10,21 @@ export function SiteFooter() {
           <p className="text-primary-foreground/80">حرفيو حمص وتقنيوها الموثوقون</p>
           <p className="font-display font-semibold">لا بيت بلا معلم، ولا معلم بلا شغل</p>
         </div>
-        <nav aria-label="البوابات" className="flex flex-col gap-2">
-          <p className="font-display font-bold text-gold">البوابات</p>
-          <Link to="/craftsmen" className="text-primary-foreground/85 hover:text-primary-foreground">
+        <nav aria-label="البوابات" className="flex flex-col gap-1">
+          <p className="font-display font-bold text-gold-soft">البوابات</p>
+          <Link to="/craftsmen" className="inline-flex min-h-11 items-center text-primary-foreground/85 hover:text-primary-foreground">
             بوابة الحرفيين
           </Link>
-          <Link to="/technicians" className="text-primary-foreground/85 hover:text-primary-foreground">
+          <Link to="/technicians" className="inline-flex min-h-11 items-center text-primary-foreground/85 hover:text-primary-foreground">
             بوابة التقنيين
           </Link>
         </nav>
-        <nav aria-label="لمقدّمي الخدمة" className="flex flex-col gap-2">
-          <p className="font-display font-bold text-gold">لمقدّمي الخدمة</p>
-          <Link to="/join" className="text-primary-foreground/85 hover:text-primary-foreground">
+        <nav aria-label="لمقدّمي الخدمة" className="flex flex-col gap-1">
+          <p className="font-display font-bold text-gold-soft">لمقدّمي الخدمة</p>
+          <Link to="/join" className="inline-flex min-h-11 items-center text-primary-foreground/85 hover:text-primary-foreground">
             أضف خدمتك
           </Link>
-          <p className="flex items-center gap-2 text-primary-foreground/80">
+          <p className="flex min-h-11 items-center gap-2 text-primary-foreground/80">
             <MapPin className="size-4 shrink-0 text-gold" />
             حمص
           </p>

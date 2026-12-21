@@ -38,7 +38,7 @@ export function PortalPage({ portal }: { portal: Portal }) {
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {portal.categories.map((c, i) => (
             <li key={c.name}>
-              <Reveal delay={(i % 3) * 0.06} className="h-full">
+              <Reveal lift delay={(i % 3) * 0.06} className="h-full">
                 <CategoryCard
                   category={c}
                   {...(hasProviders
@@ -51,7 +51,7 @@ export function PortalPage({ portal }: { portal: Portal }) {
             </li>
           ))}
           <li>
-            <Reveal delay={(portal.categories.length % 3) * 0.06} className="h-full">
+            <Reveal lift delay={(portal.categories.length % 3) * 0.06} className="h-full">
               <OtherServiceCard />
             </Reveal>
           </li>

@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -33,16 +34,20 @@ export function Section({
   );
 }
 
-/** A round icon holder in the brand green; gold icon on dark, used for categories, steps and features. */
+/**
+ * A round icon holder in the brand green; gold icon on dark, used for categories, steps and features.
+ * Inside a `Reveal` with `lift` it grows slightly while the card is under the pointer.
+ */
 export function IconBadge({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <span
+    <motion.span
+      variants={{ hover: { scale: 1.08, transition: { duration: 0.2, ease: "easeOut" } } }}
       className={cn(
         "flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-gold [&>svg]:size-6",
         className,
       )}
     >
       {children}
-    </span>
+    </motion.span>
   );
 }

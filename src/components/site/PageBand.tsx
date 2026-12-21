@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import { AblaqPattern } from "./AblaqPattern";
+
 /** The green band that opens every inner page, with an optional photograph beside it on wide screens. */
 export function PageBand({
   eyebrow,
@@ -15,10 +17,11 @@ export function PageBand({
   photo?: { src: string; alt: string };
 }) {
   return (
-    <section className="bg-primary text-primary-foreground">
-      <div className="container-page grid items-center gap-8 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_26rem]">
+    <section className="relative overflow-hidden bg-primary text-primary-foreground">
+      <AblaqPattern />
+      <div className="relative container-page grid items-center gap-8 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_26rem]">
         <div className="flex flex-col gap-4">
-          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-gold/60 px-4 py-1 font-display text-sm font-semibold text-gold [&>svg]:size-4">
+          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-gold/60 px-4 py-1 font-display text-sm font-semibold text-gold-soft [&>svg]:size-4">
             {icon}
             {eyebrow}
           </p>

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, BadgeCheck, FileText, Lock, ScrollText } from "lucide-react";
 
 import logo from "@/assets/khalidha-logo.png";
+import { AblaqPattern } from "@/components/site/AblaqPattern";
 import { Reveal } from "@/components/site/Reveal";
 import { IconBadge, Section } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
@@ -48,13 +49,23 @@ const promises = [
   },
 ];
 
+/** The three short reminders under the hero; each repeats a promise explained further down the page. */
+const trust = [
+  { icon: FileText, label: "سعر مكتوب قبل الشغل" },
+  { icon: Lock, label: "رقمك محمي" },
+  { icon: ScrollText, label: "ضمان مكتوب" },
+];
+
 function Index() {
   return (
     <>
-      <section className="bg-primary text-primary-foreground">
-        <div className="container-page grid items-center gap-10 pb-12 pt-12 md:grid-cols-[minmax(0,1fr)_auto] md:pb-16 md:pt-20">
+      <section className="relative overflow-hidden bg-primary text-primary-foreground">
+        <AblaqPattern />
+        <div className="relative container-page grid items-center gap-10 pb-12 pt-12 md:grid-cols-[minmax(0,1fr)_auto] md:pb-16 md:pt-20">
           <div className="space-y-5">
-            <p className="font-display text-lg font-semibold text-gold">خالدها - حرفيو حمص وتقنيوها الموثوقون</p>
+            <p className="font-display text-lg font-semibold text-gold-soft">
+              خالدها - حرفيو حمص وتقنيوها الموثوقون
+            </p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl">
               لا بيت بلا معلم،
               <br />
@@ -75,47 +86,72 @@ function Index() {
         </div>
       </section>
 
+      <section aria-label="لماذا خالدها" className="border-b border-border bg-secondary">
+        <ul className="container-page grid grid-cols-3 gap-2 py-2.5 sm:gap-4 sm:py-4">
+          {trust.map((t, i) => (
+            <li key={t.label}>
+              <Reveal
+                lift
+                delay={i * 0.06}
+                className="flex h-full flex-col items-center gap-1.5 text-center sm:flex-row sm:justify-center sm:gap-3 sm:text-start"
+              >
+                <IconBadge className="size-9 [&>svg]:size-4.5">
+                  <t.icon />
+                </IconBadge>
+                <span className="font-display text-xs leading-snug font-semibold sm:text-sm md:text-base">
+                  {t.label}
+                </span>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section aria-labelledby="portals-title" className="container-page pt-10 md:pt-14">
         <h2 id="portals-title" className="mb-8 text-2xl md:text-3xl">
           ماذا تحتاج؟
         </h2>
         <div className="grid gap-5 md:grid-cols-2">
-          {[portals.craft, portals.tech].map((p) => (
-            <Link
-              key={p.key}
-              to={p.path}
-              className="group flex flex-col overflow-hidden rounded-2xl border-[1.5px] border-gold bg-background shadow-raised transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-            >
-              <div className="aspect-16/9 overflow-hidden bg-muted">
-                <img
-                  src={p.photo}
-                  alt={p.photoAlt}
-                  width={1200}
-                  height={800}
-                  className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-              <div className="flex flex-1 flex-col gap-4 p-6 sm:p-7">
-                <div className="flex items-center gap-4">
-                  <IconBadge className="size-14 [&>svg]:size-7">
-                    <p.icon />
-                  </IconBadge>
-                  <h2 className="text-2xl">{p.title}</h2>
+          {[portals.craft, portals.tech].map((p, i) => (
+            <Reveal key={p.key} lift delay={i * 0.06} className="h-full">
+              <Link
+                to={p.path}
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border-[1.5px] border-gold bg-background shadow-card transition-shadow duration-300 hover:shadow-raised"
+              >
+                <div className="aspect-16/9 overflow-hidden bg-muted">
+                  <img
+                    src={p.photo}
+                    alt={p.photoAlt}
+                    width={1200}
+                    height={800}
+                    className="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+                  />
                 </div>
-                <p className="text-muted-foreground">{p.lead}</p>
-                <ul className="flex flex-wrap gap-2">
-                  {p.categories.map((c) => (
-                    <li key={c.name} className="rounded-full bg-card px-3 py-1 text-sm font-medium">
-                      {c.name}
-                    </li>
-                  ))}
-                </ul>
-                <span className="mt-auto inline-flex items-center gap-2 pt-2 font-display font-bold text-primary">
-                  ادخل {p.title}
-                  <ArrowLeft className="size-5 transition-transform duration-300 group-hover:-translate-x-1" />
-                </span>
-              </div>
-            </Link>
+                <div className="flex flex-1 flex-col gap-4 p-6 sm:p-7">
+                  <div className="flex items-center gap-4">
+                    <IconBadge className="size-14 [&>svg]:size-7">
+                      <p.icon />
+                    </IconBadge>
+                    <h2 className="text-2xl">{p.title}</h2>
+                  </div>
+                  <p className="text-muted-foreground">{p.lead}</p>
+                  <ul className="flex flex-wrap gap-2">
+                    {p.categories.map((c) => (
+                      <li
+                        key={c.name}
+                        className="rounded-full bg-card px-3 py-1 text-sm font-medium"
+                      >
+                        {c.name}
+                      </li>
+                    ))}
+                  </ul>
+                  <span className="mt-auto inline-flex items-center gap-2 pt-2 font-display font-bold text-primary">
+                    ادخل {p.title}
+                    <ArrowLeft className="size-5 transition-transform duration-300 motion-safe:group-hover:-translate-x-1" />
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -126,7 +162,7 @@ function Index() {
             <li key={s.title}>
               <Reveal
                 delay={(i % 3) * 0.06}
-                className="flex h-full gap-4 rounded-2xl border-[1.5px] border-border bg-card p-5"
+                className="flex h-full gap-4 rounded-2xl border-[1.5px] border-border bg-card p-5 shadow-card"
               >
                 <IconBadge className="font-display text-lg font-bold">{i + 1}</IconBadge>
                 <div className="min-w-0">

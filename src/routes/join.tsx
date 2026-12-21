@@ -56,7 +56,7 @@ function Join() {
             <li key={p.title}>
               <Reveal
                 delay={i * 0.06}
-                className="h-full space-y-3 rounded-2xl border-[1.5px] border-border bg-card p-6"
+                className="h-full space-y-3 rounded-2xl border-[1.5px] border-border bg-card p-6 shadow-card"
               >
                 <IconBadge>
                   <p.icon />

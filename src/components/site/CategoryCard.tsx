@@ -20,7 +20,7 @@ export function CategoryCard({ category, footer }: { category: Category; footer?
           loading="lazy"
           width={960}
           height={720}
-          className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
         />
       </div>
       <div className="relative flex flex-1 flex-col gap-1 p-5 pt-8">
@@ -40,10 +40,10 @@ export function OtherServiceCard() {
   return (
     <Link
       to="/join"
-      className={`${shell} border-dashed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold`}
+      className={`${shell} border-dashed`}
     >
       <div className="flex aspect-4/3 items-center justify-center bg-secondary">
-        <span className="flex size-20 items-center justify-center rounded-full border-2 border-dashed border-gold text-primary transition-transform duration-300 group-hover:scale-105">
+        <span className="flex size-20 items-center justify-center rounded-full border-2 border-dashed border-gold text-primary transition-transform duration-300 motion-safe:group-hover:scale-105">
           <Plus className="size-9" />
         </span>
       </div>
