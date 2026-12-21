@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { Inbox, Palette } from "lucide-react";
 
 import { CategoryCard } from "@/components/site/CategoryCard";
@@ -10,11 +10,17 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { currentHost } from "@/lib/current-host";
 import { portals } from "@/lib/portals";
+import { internalPagesOpen } from "@/lib/preview-host";
 
 const title = "نظام التصميم - خالدها";
 
 export const Route = createFileRoute("/design-system")({
+  // Internal reference: open in development and in previews, sent home on the published site.
+  beforeLoad: () => {
+    if (!internalPagesOpen(import.meta.env.PROD, currentHost())) throw redirect({ to: "/" });
+  },
   head: () => ({
     meta: [
       { title },
