@@ -40,6 +40,7 @@ const swatches = [
 
 function DesignSystem() {
   const sample = portals.craft.categories[0];
+  const owner = portals.tech.providers[0];
   return (
     <>
       <PageBand
@@ -97,18 +98,7 @@ function DesignSystem() {
       <Section tone="sand" title="البطاقات">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {sample ? <CategoryCard category={sample} /> : null}
-          <ProviderCard
-            provider={{
-              label: "مثال توضيحي",
-              name: "أحمد العلي",
-              trade: "سباكة",
-              area: "حي الإنشاءات",
-              summary: "إصلاح التسربات وتركيب الأدوات الصحية",
-              rating: 4.9,
-              priceFrom: 75000,
-              verified: true,
-            }}
-          />
+          {owner ? <ProviderCard provider={owner} /> : null}
           <ProviderCardSkeleton />
         </div>
       </Section>

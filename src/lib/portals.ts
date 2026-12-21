@@ -31,6 +31,19 @@ export type PortalKey = "craft" | "tech";
 
 export type Category = { name: string; summary: string; icon: LucideIcon; photo: string; photoAlt: string };
 
+/** A provider's public card. Only the name is required; the card shows just the fields that are filled in. */
+export type Provider = {
+  name: string;
+  /** One of the portal's suggested services, or a service the provider named. */
+  category?: string;
+  area?: string;
+  summary?: string;
+  rating?: number;
+  /** Starting price in Syrian pounds. */
+  priceFrom?: number;
+  verified?: boolean;
+};
+
 export type Portal = {
   key: PortalKey;
   path: "/craftsmen" | "/technicians";
@@ -41,10 +54,18 @@ export type Portal = {
   icon: LucideIcon;
   photo: string;
   photoAlt: string;
+  /** Starting suggestions only: a provider may pick one or name a service of their own. */
   categories: Category[];
+  /** To list another provider, add an object here. */
+  providers: Provider[];
+  providersTitle: string;
+  /** The invitation under the providers list. */
+  providersInvite: string;
+  /** The invitation inside each suggested service while the portal has no providers. */
+  categoryInvite: string;
 };
 
-// The two portals and their own service categories. Providers are added from the database in a later phase.
+// The two portals, their suggested services and their providers. Providers come from the database in a later phase.
 export const portals: Record<PortalKey, Portal> = {
   craft: {
     key: "craft",
@@ -55,6 +76,10 @@ export const portals: Record<PortalKey, Portal> = {
     icon: Wrench,
     photo: portalCraft,
     photoAlt: "يدا معلّم يشدّ وصلة نحاسية تحت مغسلة",
+    providers: [],
+    providersTitle: "المعلّمون في خالدها",
+    providersInvite: "كن من أوائل المعلّمين في خالدها",
+    categoryInvite: "كن أول معلّم في هذه الحرفة بخالدها",
     categories: [
       {
         name: "سباكة",
@@ -102,6 +127,10 @@ export const portals: Record<PortalKey, Portal> = {
     icon: Monitor,
     photo: portalTech,
     photoAlt: "تقني يعمل على حاسوب محمول وبجانبه حاسوب مفتوح للصيانة",
+    providers: [{ name: "محمد الحزوري" }],
+    providersTitle: "التقنيون في خالدها",
+    providersInvite: "كن من أوائل التقنيين في خالدها",
+    categoryInvite: "كن أول تقني في هذه الخدمة بخالدها",
     categories: [
       {
         name: "تصميم ومونتاج",

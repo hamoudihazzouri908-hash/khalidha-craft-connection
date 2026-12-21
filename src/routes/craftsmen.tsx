@@ -21,21 +21,5 @@ export const Route = createFileRoute("/craftsmen")({
 });
 
 function Craftsmen() {
-  return (
-    <PortalPage
-      portal={portals.craft}
-      previewTitle="هكذا تظهر بطاقة المعلّم"
-      previewLead="الاسم، الحرفة، التقييم، الحي والسعر الذي يبدأ منه. بلا رقم هاتف: التواصل يبدأ بزر «اطلب الخدمة»."
-      preview={{
-        label: "مثال توضيحي",
-        name: "أحمد العلي",
-        trade: "سباكة",
-        area: "حي الإنشاءات",
-        summary: "إصلاح التسربات وتركيب الأدوات الصحية",
-        rating: 4.9,
-        priceFrom: 75000,
-        verified: true,
-      }}
-    />
-  );
+  return <PortalPage portal={portals.craft} />;
 }

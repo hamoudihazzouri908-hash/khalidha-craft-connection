@@ -21,18 +21,5 @@ export const Route = createFileRoute("/technicians")({
 });
 
 function Technicians() {
-  return (
-    <PortalPage
-      portal={portals.tech}
-      previewTitle="المسؤول التقني للبوابة"
-      previewLead="وأي تقني في حمص يستطيع أن يعرض خدمته في هذه البوابة بعد التوثيق."
-      preview={{
-        label: "المسؤول التقني",
-        name: "حمودي - محمد عبد المجيد الحزوري",
-        trade: "تدريب حاسوب ودعم تقني",
-        area: "حمص",
-        summary: "مدرّب حاسوب (ICDL) ودعم تقني في حمص.",
-      }}
-    />
-  );
+  return <PortalPage portal={portals.tech} />;
 }

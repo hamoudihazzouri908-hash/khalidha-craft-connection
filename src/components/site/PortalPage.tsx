@@ -1,29 +1,26 @@
 import { Link } from "@tanstack/react-router";
-import { ShieldCheck } from "lucide-react";
+import { UserPlus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import type { Portal } from "@/lib/portals";
 
-import { CategoryCard } from "./CategoryCard";
+import { CategoryCard, OtherServiceCard } from "./CategoryCard";
 import { PageBand } from "./PageBand";
-import { ProviderCard, type ProviderCardData } from "./ProviderCard";
+import { ProviderCard } from "./ProviderCard";
 import { Reveal } from "./Reveal";
 import { Section } from "./Section";
-import { EmptyState } from "./States";
+import { CategoryEmpty, EmptyState } from "./States";
 
-/** One portal's entrance: its own band, its own categories, and where its verified providers will be listed. */
-export function PortalPage({
-  portal,
-  preview,
-  previewTitle,
-  previewLead,
-}: {
-  portal: Portal;
-  preview: ProviderCardData;
-  previewTitle: string;
-  previewLead: string;
-}) {
+const joinButton = (
+  <Button asChild variant="gold">
+    <Link to="/join">أضف خدمتك</Link>
+  </Button>
+);
+
+/** One portal's entrance: its own band, its suggested services, and its providers with an invitation to join. */
+export function PortalPage({ portal }: { portal: Portal }) {
   const Icon = portal.icon;
+  const hasProviders = portal.providers.length > 0;
   return (
     <>
       <PageBand
@@ -34,37 +31,49 @@ export function PortalPage({
         photo={{ src: portal.photo, alt: portal.photoAlt }}
       />
 
-      <Section title={`أقسام ${portal.title}`}>
+      <Section
+        title="اقتراحات مبدئية"
+        lead="هذه الخدمات اقتراحات للبداية فقط، وليست قائمة مغلقة: مقدّم الخدمة حرّ أن يختار منها أو يسمّي خدمته بنفسه."
+      >
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {portal.categories.map((c, i) => (
             <li key={c.name}>
               <Reveal delay={(i % 3) * 0.06} className="h-full">
-                <CategoryCard category={c} />
+                <CategoryCard
+                  category={c}
+                  {...(hasProviders
+                    ? {}
+                    : {
+                        footer: <CategoryEmpty text={portal.categoryInvite} action={joinButton} />,
+                      })}
+                />
               </Reveal>
             </li>
           ))}
+          <li>
+            <Reveal delay={(portal.categories.length % 3) * 0.06} className="h-full">
+              <OtherServiceCard />
+            </Reveal>
+          </li>
         </ul>
       </Section>
 
-      <Section tone="sand" title={previewTitle} lead={previewLead}>
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
-          <Reveal>
-            <ProviderCard provider={preview} />
-          </Reveal>
+      {hasProviders ? (
+        <Section tone="sand" title={portal.providersTitle}>
+          <ul className="mb-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {portal.providers.map((p) => (
+              <li key={p.name}>
+                <Reveal className="h-full">
+                  <ProviderCard provider={p} />
+                </Reveal>
+              </li>
+            ))}
+          </ul>
           <Reveal delay={0.08}>
-            <EmptyState
-              icon={ShieldCheck}
-              title="نوثّق أول دفعة الآن"
-              text={`لا يظهر أحد في ${portal.title} قبل توثيق هويته وحرفته. تُفتح هنا قائمة الموثّقين فور اكتمال التوثيق.`}
-              action={
-                <Button asChild>
-                  <Link to="/join">أنت {portal.tab}؟ أضف خدمتك</Link>
-                </Button>
-              }
-            />
+            <EmptyState icon={UserPlus} title={portal.providersInvite} action={joinButton} />
           </Reveal>
-        </div>
-      </Section>
+        </Section>
+      ) : null}
     </>
   );
 }

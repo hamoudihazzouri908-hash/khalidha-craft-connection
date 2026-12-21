@@ -4,30 +4,20 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
-export type ProviderCardData = {
-  name: string;
-  trade: string;
-  area: string;
-  summary: string;
-  rating?: number;
-  /** Starting price in Syrian pounds. */
-  priceFrom?: number;
-  verified?: boolean;
-  /** A short gold label above the name, such as «مثال توضيحي». */
-  label?: string;
-};
+import type { Provider } from "@/lib/portals";
 
 const price = (n: number) => new Intl.NumberFormat("en-US").format(Math.round(n));
 
 /**
- * A craftsman's or technician's public card: name, trade, rating, neighbourhood and starting price.
+ * A craftsman's or technician's public card: name, service, rating, neighbourhood and starting price.
+ * Only the name is required; every other part is left out when the provider has no value for it.
  * It never carries a phone number or a direct-contact button; the only action is «اطلب الخدمة».
  */
-export function ProviderCard({ provider, action }: { provider: ProviderCardData; action?: ReactNode }) {
+export function ProviderCard({ provider, action }: { provider: Provider; action?: ReactNode }) {
   const p = provider;
   return (
     <article className="flex h-full flex-col gap-4 rounded-2xl border-[1.5px] border-border bg-background p-5 shadow-card transition-shadow duration-300 hover:shadow-raised">
-      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-4">
+      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4">
         <span
           aria-hidden
           className="flex size-14 items-center justify-center rounded-full bg-primary font-display text-2xl font-bold text-gold"
@@ -35,9 +25,8 @@ export function ProviderCard({ provider, action }: { provider: ProviderCardData;
           {p.name.trim().charAt(0)}
         </span>
         <div className="min-w-0">
-          {p.label ? <p className="font-display text-xs font-semibold text-gold-foreground/70">{p.label}</p> : null}
           <h3 className="truncate text-lg">{p.name}</h3>
-          <p className="text-sm font-medium text-primary">{p.trade}</p>
+          {p.category ? <p className="text-sm font-medium text-primary">{p.category}</p> : null}
         </div>
         {p.rating !== undefined ? (
           <span
@@ -50,25 +39,33 @@ export function ProviderCard({ provider, action }: { provider: ProviderCardData;
         ) : null}
       </div>
 
-      <p className="text-muted-foreground">{p.summary}</p>
+      {p.summary ? <p className="text-muted-foreground">{p.summary}</p> : null}
 
-      <div className="flex flex-wrap items-center gap-2 text-sm">
-        {p.verified ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-0.5 font-display font-semibold text-primary-foreground">
-            <BadgeCheck className="size-4" />
-            موثّق
-          </span>
-        ) : null}
-        <span className="inline-flex items-center gap-1 rounded-full bg-card px-3 py-0.5">
-          <MapPin className="size-4 text-primary" />
-          {p.area}
-        </span>
-      </div>
+      {p.verified || p.area ? (
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          {p.verified ? (
+            <span className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-0.5 font-display font-semibold text-primary-foreground">
+              <BadgeCheck className="size-4" />
+              موثّق
+            </span>
+          ) : null}
+          {p.area ? (
+            <span className="inline-flex items-center gap-1 rounded-full bg-card px-3 py-0.5">
+              <MapPin className="size-4 text-primary" />
+              {p.area}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
 
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
         {p.priceFrom !== undefined ? (
           <p className="text-sm text-muted-foreground">
-            يبدأ من <span className="font-display text-base font-bold text-foreground">{price(p.priceFrom)}</span> ل.س
+            يبدأ من{" "}
+            <span className="font-display text-base font-bold text-foreground">
+              {price(p.priceFrom)}
+            </span>{" "}
+            ل.س
           </p>
         ) : (
           <span />
@@ -82,7 +79,10 @@ export function ProviderCard({ provider, action }: { provider: ProviderCardData;
 /** The card's shape while providers load. */
 export function ProviderCardSkeleton() {
   return (
-    <div aria-hidden className="flex flex-col gap-4 rounded-2xl border-[1.5px] border-border bg-background p-5">
+    <div
+      aria-hidden
+      className="flex flex-col gap-4 rounded-2xl border-[1.5px] border-border bg-background p-5"
+    >
       <div className="flex items-center gap-4">
         <Skeleton className="size-14 rounded-full" />
         <div className="flex-1 space-y-2">

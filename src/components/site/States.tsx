@@ -12,7 +12,7 @@ export function EmptyState({
 }: {
   icon: LucideIcon;
   title: string;
-  text: string;
+  text?: string;
   action?: ReactNode;
 }) {
   return (
@@ -22,8 +22,18 @@ export function EmptyState({
       </span>
       <div className="max-w-md space-y-1">
         <h3 className="text-xl">{title}</h3>
-        <p className="text-muted-foreground">{text}</p>
+        {text ? <p className="text-muted-foreground">{text}</p> : null}
       </div>
+      {action}
+    </div>
+  );
+}
+
+/** The compact empty state inside a suggested service with no provider yet: one line and the join button. */
+export function CategoryEmpty({ text, action }: { text: string; action: ReactNode }) {
+  return (
+    <div className="flex flex-col items-start gap-3 border-t border-dashed border-border pt-4">
+      <p className="font-display text-sm font-semibold text-primary">{text}</p>
       {action}
     </div>
   );
