@@ -4,7 +4,7 @@ import { ScrollView, View } from "react-native";
 
 import { PriceLine, ProviderIdentity } from "@/components/kh/ProviderCard";
 import { Shell } from "@/components/kh/Shell";
-import { Action, Field, T } from "@/components/kh/ui";
+import { Action, DemoLabel, Field, T } from "@/components/kh/ui";
 import { findProvider } from "@/lib/data";
 import { success } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
@@ -63,6 +63,7 @@ export default function NewOrder() {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={[readable, { padding: space.margin, gap: space.inset }]}
       >
+        <DemoLabel />
         <View className={cn(ROW, "items-center justify-between")}>
           <T variant="heading" className="text-[22px] text-primary">
             {ltr(formatOrderNumber(number))}

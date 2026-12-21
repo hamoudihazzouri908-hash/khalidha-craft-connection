@@ -12,6 +12,7 @@ import {
   View,
 } from "react-native";
 
+import { DEMO_DATA } from "@/lib/data";
 import { ROW } from "@/lib/rtl";
 import { symbolProps } from "@/lib/symbols";
 import { useThemeColors } from "@/lib/theme";
@@ -180,6 +181,18 @@ export function Notice({ icon, title, children }: { icon: IconName; title?: stri
           {children}
         </T>
       </View>
+    </View>
+  );
+}
+
+/** Marks a screen that is showing example content. Renders nothing in a production build. */
+export function DemoLabel() {
+  if (!DEMO_DATA) return null;
+  return (
+    <View className="self-end rounded-full border-[1.5px] border-gold bg-secondary px-item py-inline">
+      <T variant="small" className="text-secondary-foreground">
+        بيانات تجريبية
+      </T>
     </View>
   );
 }

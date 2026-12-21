@@ -1,5 +1,11 @@
-// Example providers shown until real, verified providers join. A public profile never carries
-// a phone number or a direct-contact button: name, trade, rating, work and neighbourhood only.
+// A public profile never carries a phone number or a direct-contact button: name, trade, rating,
+// work and neighbourhood only.
+
+/**
+ * The single switch for example content. Every invented provider, review and total below is exposed
+ * only while this is true (development). A production build has no providers, no reviews and no totals.
+ */
+export const DEMO_DATA = __DEV__;
 
 export type Kind = "craft" | "tech";
 
@@ -22,7 +28,6 @@ export type Provider = {
   id: string;
   kind: Kind;
   name: string;
-  fullName?: string;
   trade: string;
   area: string;
   rating: number;
@@ -41,7 +46,8 @@ export const trades: Record<Kind, string[]> = {
   tech: ["تصميم ومونتاج", "برمجة", "دعم تقني وصيانة", "تسويق إلكتروني", "تدريب حاسوب"],
 };
 
-export const providers: Provider[] = [
+// DEV-ONLY DEMO DATA: invented names, ratings, prices and reviews. Never a real person or a real review.
+const demoProviders: Provider[] = [
   {
     id: "ahmad-ali",
     kind: "craft",
@@ -123,13 +129,12 @@ export const providers: Provider[] = [
     icon: "cooling",
   },
   {
-    id: "hamoudi",
+    id: "demo-tech",
     kind: "tech",
-    name: "المسؤول التقني — حمودي",
-    fullName: "محمد عبد المجيد الحزوري",
+    name: "مقدّم خدمة تجريبي",
     trade: "دعم تقني وصيانة",
     area: "جميع أحياء حمص",
-    rating: 5.0,
+    rating: 4.8,
     priceFrom: 50000,
     summary: "جاهز لتلبية طلبات الدعم التقني مباشرة: صيانة الحواسيب والشبكات، وحل الأعطال التقنية في المنزل أو المكتب.",
     services: ["صيانة الحواسيب والشبكات", "تدريب حاسوب وICDL", "دعم فني في المنزل أو المكتب"],
@@ -226,6 +231,9 @@ export const providers: Provider[] = [
   },
 ];
 
+/** Empty in a production build. */
+export const providers: Provider[] = DEMO_DATA ? demoProviders : [];
+
 export function findProvider(id: string | undefined): Provider | undefined {
   return providers.find((p) => p.id === id);
 }
@@ -250,5 +258,10 @@ export const journey = [
   { title: "الإغلاق", detail: "يُغلق الطلب بزر «تم الشغل» مع التقييم والضمان المكتوب." },
 ];
 
-/** Example platform totals for the owner's board. */
-export const ownerSample = { users: 1248, published: 386, accepted: 312, completed: 274, rating: 4.8 };
+export type OwnerTotals = { users: number; published: number; accepted: number; completed: number; rating: number };
+
+// DEV-ONLY DEMO DATA: invented totals for the owner's board.
+const demoTotals: OwnerTotals = { users: 1248, published: 386, accepted: 312, completed: 274, rating: 4.8 };
+
+/** Null in a production build: the board then shows «لا توجد بيانات بعد». */
+export const ownerSample: OwnerTotals | null = DEMO_DATA ? demoTotals : null;

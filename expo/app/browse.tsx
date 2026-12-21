@@ -4,8 +4,8 @@ import { FlatList, Pressable, ScrollView, type ScrollViewInstance, TextInput, Vi
 
 import { ProviderCard } from "@/components/kh/ProviderCard";
 import { Shell } from "@/components/kh/Shell";
-import { Action, Chevron, Chip, Icon, T } from "@/components/kh/ui";
-import { listProviders, type Provider, trades } from "@/lib/data";
+import { Action, Chevron, Chip, DemoLabel, Icon, T } from "@/components/kh/ui";
+import { DEMO_DATA, listProviders, type Provider, trades } from "@/lib/data";
 import { tick } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
 import { arabicDigits, ROW } from "@/lib/rtl";
@@ -54,6 +54,7 @@ export default function Browse() {
 
   const header = (
     <View className="gap-inset pb-item">
+      <DemoLabel />
       <ScrollView
         key={kind}
         ref={chips}
@@ -104,13 +105,26 @@ export default function Browse() {
         </T>
         <Chevron to="onward" size={18} color={c.mutedForeground} />
       </Pressable>
-      <T variant="small" align="center">
-        الأسماء والأسعار المعروضة أمثلة تجريبية.
-      </T>
+      {DEMO_DATA ? (
+        <T variant="small" align="center">
+          الأسماء والأسعار المعروضة أمثلة تجريبية.
+        </T>
+      ) : null}
     </View>
   );
 
-  const empty = (
+  // Nothing was searched or filtered: the list itself is empty, as in a production build before providers join.
+  const none = !selected && !query.trim();
+  const empty = none ? (
+    <View className="items-center gap-item py-group">
+      <T variant="heading" align="center">
+        لا يوجد مقدّمو خدمة بعد
+      </T>
+      <T variant="body" align="center" className="text-muted-foreground">
+        يظهر {tech ? "التقنيون" : "الحرفيون"} هنا عند انضمامهم إلى خالدها.
+      </T>
+    </View>
+  ) : (
     <View className="items-center gap-item py-group">
       <T variant="heading" align="center">
         ما لقينا نتيجة مطابقة

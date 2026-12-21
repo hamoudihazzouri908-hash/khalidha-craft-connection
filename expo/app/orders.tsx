@@ -2,7 +2,7 @@ import { useRouter } from "expo-router";
 import { FlatList, Pressable, View } from "react-native";
 
 import { Shell } from "@/components/kh/Shell";
-import { Action, Chevron, T } from "@/components/kh/ui";
+import { Action, Chevron, DemoLabel, T } from "@/components/kh/ui";
 import { findProvider } from "@/lib/data";
 import { readable } from "@/lib/layout";
 import { formatOrderNumber } from "@/lib/orders";
@@ -32,6 +32,7 @@ export default function Orders() {
         data={orders}
         keyExtractor={(order) => order.id}
         contentContainerStyle={[readable, { padding: space.margin, gap: space.item, flexGrow: 1 }]}
+        ListHeaderComponent={orders.length > 0 ? <DemoLabel /> : undefined}
         ListEmptyComponent={
           <View className="flex-1 items-center justify-center gap-item">
             <T variant="heading" align="center">

@@ -3,7 +3,7 @@ import { Pressable, ScrollView, View } from "react-native";
 
 import { PriceLine, ProviderIdentity } from "@/components/kh/ProviderCard";
 import { Shell } from "@/components/kh/Shell";
-import { Action, Icon, Notice, T } from "@/components/kh/ui";
+import { Action, DemoLabel, Icon, Notice, T } from "@/components/kh/ui";
 import { useToast } from "@/components/ui/Toast";
 import { findProvider, journey } from "@/lib/data";
 import { readable } from "@/lib/layout";
@@ -53,6 +53,7 @@ export default function OrderDetail() {
       pinned={<Action label="العودة إلى القائمة" onPress={() => router.dismissTo("/browse")} />}
     >
       <ScrollView contentContainerStyle={[readable, { padding: space.margin, gap: space.inset }]}>
+        <DemoLabel />
         <View className={cn(ROW, "items-center justify-between")}>
           <T variant="title" className="text-[30px] leading-[48px] text-primary">
             {ltr(formatOrderNumber(order.number))}

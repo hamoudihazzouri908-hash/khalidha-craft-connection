@@ -3,7 +3,7 @@ import { ScrollView, View } from "react-native";
 
 import { PriceLine, ProviderIdentity } from "@/components/kh/ProviderCard";
 import { Shell } from "@/components/kh/Shell";
-import { Action, Icon, T } from "@/components/kh/ui";
+import { Action, DemoLabel, Icon, T } from "@/components/kh/ui";
 import { findProvider } from "@/lib/data";
 import { readable } from "@/lib/layout";
 import { ROW } from "@/lib/rtl";
@@ -36,12 +36,8 @@ export default function ProviderProfile() {
       pinned={<Action label="اطلب الخدمة" onPress={() => router.push(`/order/new?provider=${provider.id}`)} />}
     >
       <ScrollView contentContainerStyle={[readable, { padding: space.margin, gap: space.item }]}>
+        <DemoLabel />
         <ProviderIdentity provider={provider} large />
-        {provider.fullName ? (
-          <T variant="body" className="text-muted-foreground">
-            {provider.fullName} — مدرب حاسوب وICDL ودعم فني في حمص.
-          </T>
-        ) : null}
         <PriceLine provider={provider} />
 
         <T variant="heading" className="pt-inset">
@@ -64,6 +60,11 @@ export default function ProviderProfile() {
         <T variant="heading" className="pt-inset">
           التقييمات
         </T>
+        {provider.reviews.length === 0 ? (
+          <T variant="body" className="text-muted-foreground">
+            لا توجد تقييمات بعد
+          </T>
+        ) : null}
         {provider.reviews.map((review) => (
           <View key={review.name} className="gap-inline rounded-card border-[1.5px] border-border bg-card p-inset">
             <View className={cn(ROW, "items-center justify-between")}>
